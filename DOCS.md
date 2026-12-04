@@ -87,20 +87,62 @@ unpack agbm
 ### mv train_features up after unzip
 mv Volumes/Samsung_T5/BIOMASS/BioMasster_Dataset/v1/DrivenData/train_features/ .
 
+### collect files that were actually unpacked and not broken
+> ls train_features >> train_features_files.txt
+> ls test_features >> test_features_files.txt
+> ls train_agbm >> train_agbm_files.txt
+
 ### create train,test,val _Data_list.csv from metadata.csv.csv
 ```python
-import polars as pl
-df = pl.read_csv("The_BioMassters_-_features_metadata.csv.csv")
-train_df = df.filter(
-    pl.col("split") == "train"
-)
-test_df = df.filter(
-    pl.col("split") == "test"
-)
+import pandas as pd
 
-train_df.write_csv("train_Data_list.csv")
-test_df.write_csv("test_Data_list.csv")
+df = pd.read_csv("The_BioMassters_-_features_metadata.csv.csv")
+train = df[df["split"] == "train"]
+val = train.sample(frac=0.20, random_state=42)
+train = train.drop(val.index)
 
-# then move them to biomassters folder
+train.to_csv("train_Data_list.csv", index=False)
+val.to_csv("val_Data_list.csv", index=False)
+
+
+test = df[df["split"] == "train"]
+test.to_csv("test_Data_list.csv", index=False)
+# then move them to <install-path>/data/biomassters folder
 ```
 NOTE: val has not been split yet
+
+
+
+### list of thors
+#### sat vit
+sat_vit_large_encoder
+sat_vit_large_rgb_encoder
+#### sat mae
+sat_mae_large
+#### resnet l8
+resnet_18_encoder
+#### basic vit
+basic_vit_large_encoder
+basic_vit_large_rgb_encoder
+#### scale vit
+scale_vit_large_rgb_encoder
+scale_vit_large_encoder
+#### thor mae
+thor_mae_tiny_alibi_patch_size_embed_v1
+thor_mae_small_alibi_patch_size_embed_v1
+thor_mae_base_alibi
+thor_mae_base_alibi_patch_size_embed
+thor_mae_base_alibi_patch_size_embed_v1
+thor_mae_large_alibi_patch_size_embed_v1
+#### thor vit
+thor_vit_tiny_encoder_alibi_patch_size_embed_v1
+thor_vit_small_encoder_alibi_patch_size_embed_v1
+thor_vit_base_encoder_alibi
+thor_vit_base_encoder_alibi_patch_size_embed
+thor_vit_base_encoder_alibi_patch_size_embed_v1
+thor_vit_large_encoder_alibi_patch_size_embed_v1
+#### vit
+vit_base_encoder
+vit_conv_base_encoder
+vit_conv_small_encoder
+vit_small_encoder

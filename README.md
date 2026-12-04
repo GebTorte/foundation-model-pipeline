@@ -53,6 +53,30 @@ ng encoder=ssl4eo_dino decoder=seg_upernet_mt_ltae preprocessing=seg_resize crit
 #### test biomassters - [ ]
 > torchrun --nnodes=1 --nproc_per_node=1 pangaea/run.py --config-name=train dataset=biomassters dataset.root_path=./data/biomassters dataset.auto_download=true encoder=dofa decoder=reg_upernet_mt_ltae preprocessing=reg_default criterion=mse task=regression
 
+##### run on subset
+> cd pangea/pangaea-bench
+torchrun --standalone --nnodes=1 --nproc_per_node=1 \
+  pangaea/run.py --config-name=train \
+  dataset=biomassters \
+  dataset.root_path=./data/biomassters \
+  dataset.auto_download=false \
+  encoder=dofa \
+  decoder=reg_upernet_mt_ltae \
+  preprocessing=reg_default \
+  criterion=mse \
+  task=regression \
+  limited_label_train=0.01 \
+  limited_label_val=0.01 \
+  limited_label_test=0.01 \ 
+  limited_label_strategy=random \
+  batch_size=2 \
+  test_batch_size=1 \
+  num_workers=0 \
+  test_num_workers=0 \
+  task.trainer.n_epochs=1 \
+  task.trainer.eval_interval=1 \
+  task.trainer.log_interval=1
+
 ### test unet training [ ]
 
 ## test inference
