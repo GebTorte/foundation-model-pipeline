@@ -104,6 +104,7 @@ THOR repo not available in the current Python environment; using a compatibility
 ## Pytest
 run pytest in root project directory once to test everything working
 > cd $FOUNDATION-MODEL-DIRECTORY
+> module load gcc
 > pytest
 
 ### NOTE
@@ -133,3 +134,32 @@ run pytest in root project directory once to test everything working
 
 Let uv handle everything.
 
+
+## Setup for inference
+activate python venv
+> source .venv/bin/activate
+load c++ compiler for torch (needs to be v14.2.0 (tested) or higher)
+> module load gcc/14.2.0
+
+### C++ compile error
+```bash
+module purge
+module load gcc/14.2.0
+export CC=gcc
+export CXX=g++
+#export TORCHINDUCTOR_CACHE_DIR=/dss/dsstbyfs02/scratch/00/$USER/torchinductor-$USER
+
+#rm -rf "$TORCHINDUCTOR_CACHE_DIR"
+rm -rf ~/.cache/torch
+rm -rf ~/.cache/torch_compile_debug
+
+uv sync --reinstall
+```
+Verify toolchain versions before pytest
+```bash
+gcc --version
+g++ --version
+python -c "import torch; print(torch.__version__)"
+
+```
+> pytest -v
