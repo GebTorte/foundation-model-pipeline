@@ -17,6 +17,7 @@ dependencies = [
     "ptflops>=0.7.5",
     "pydataverse>=0.3.5",
     "pytest>=9.2.0",
+    "pytorch-lightning>=2.6.6",
     "rasterio>=1.5.2",
     "rioxarray>=0.24.0",
     "scikit-learn>=1.9.1",
