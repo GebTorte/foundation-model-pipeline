@@ -67,7 +67,6 @@ torchrun --standalone --nnodes=1 --nproc_per_node=1 \
   task=regression \
   limited_label_train=0.01 \
   limited_label_val=0.01 \
-  limited_label_test=0.01 \ 
   limited_label_strategy=random \
   batch_size=2 \
   test_batch_size=1 \
