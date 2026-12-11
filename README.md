@@ -78,6 +78,30 @@ torchrun --standalone --nnodes=1 --nproc_per_node=1 \
 
 ### test unet training [ ]
 
+### test thor training [ ]
+
+> torchrun --standalone --nnodes=1   --nproc-per-node=1 \
+  pangaea/run.py \
+  --config-name=train \
+  dataset=thor_hlsburnscars \
+  encoder=thor \
+  decoder=seg_upernet \
+  preprocessing=seg_resize \
+  criterion=cross_entropy \
+  task=segmentation
+
+
+  limited_label_train=0.01 \
+  limited_label_val=0.01 \
+  limited_label_strategy=random \
+  batch_size=2 \
+  test_batch_size=1 \
+  num_workers=0 \
+  test_num_workers=0 \
+  task.trainer.n_epochs=1 \
+  task.trainer.eval_interval=1 \
+  task.trainer.log_interval=1
+
 ## test inference
 
 ## THOR
@@ -104,12 +128,12 @@ THOR repo not available in the current Python environment; using a compatibility
 ## Pytest
 run pytest in root project directory once to test everything working
 > cd $FOUNDATION-MODEL-DIRECTORY
-> module load gcc
+> module load gcc/14.2.0
 > pytest
 
 ### NOTE
 - will fail on datasets that cant be automatically downloaded?!
-- > module load gcc
+- > module load gcc/14.2.0
 
 
 # Setup repository

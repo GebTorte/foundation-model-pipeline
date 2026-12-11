@@ -97,7 +97,9 @@ mv Volumes/Samsung_T5/BIOMASS/BioMasster_Dataset/v1/DrivenData/train_features/ .
 import pandas as pd
 
 df = pd.read_csv("The_BioMassters_-_features_metadata.csv.csv")
+
 train = df[df["split"] == "train"]
+train = df[df["filename"].isin(train_features_files) | df["filename"].isin(train_agbm_files)] # filter for existing files
 val = train.sample(frac=0.20, random_state=42)
 train = train.drop(val.index)
 
@@ -105,7 +107,8 @@ train.to_csv("train_Data_list.csv", index=False)
 val.to_csv("val_Data_list.csv", index=False)
 
 
-test = df[df["split"] == "train"]
+test = df[df["split"] == "test"]
+test = df[df["filename"].isin(test_features_files)] # filter for existing files
 test.to_csv("test_Data_list.csv", index=False)
 # then move them to <install-path>/data/biomassters folder
 ```
