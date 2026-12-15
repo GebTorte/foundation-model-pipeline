@@ -76,19 +76,36 @@ torchrun --standalone --nnodes=1 --nproc_per_node=1 \
   task.trainer.eval_interval=1 \
   task.trainer.log_interval=1
 
-### test unet training [ ]
+### test unet training [x]
+Notes: finetune has to be set for unet constructor training. At true, it trains from scratch
+> torchrun --standalone --nnodes=1   --nproc-per-node=1 \
+  pangaea/run.py \
+  --config-name=train \
+  dataset=hlsburnscars \
+  encoder=unet_encoder \
+  decoder=seg_unet \
+  preprocessing=seg_resize \
+  criterion=cross_entropy \
+  task=segmentation \
+  num_workers=4 \
+  test_num_workers=4 \
+  finetune=true
 
 ### test thor training [ ]
+Define num_workers to 2>1 or depending on allocated hardware.
 
+#### segmentation
 > torchrun --standalone --nnodes=1   --nproc-per-node=1 \
   pangaea/run.py \
   --config-name=train \
   dataset=thor_hlsburnscars \
-  encoder=thor \
+  encoder=thor_vit_tiny \
   decoder=seg_upernet \
   preprocessing=seg_resize \
   criterion=cross_entropy \
-  task=segmentation
+  task=segmentation \
+  num_workers=2 \
+  test_num_workers=2
 
 
   limited_label_train=0.01 \
@@ -101,6 +118,19 @@ torchrun --standalone --nnodes=1 --nproc_per_node=1 \
   task.trainer.n_epochs=1 \
   task.trainer.eval_interval=1 \
   task.trainer.log_interval=1
+
+#### regression
+> torchrun --standalone --nnodes=1   --nproc-per-node=1 \
+  pangaea/run.py \
+  --config-name=train \
+  dataset=biomassters \
+  encoder=thor_vit_tiny \
+  decoder=reg_upernet \
+  preprocessing=reg_default \
+  criterion=mse \
+  task=regression \
+  num_workers=2 \
+  test_num_workers=2
 
 ## test inference
 
@@ -156,7 +186,7 @@ run pytest in root project directory once to test everything working
 > uv add git+https://github.com/GebTorte/THOR.git
 > uv add "pangaea @ git+https://github.com/GebTorte/pangaea-bench.git"
 
-Let uv handle everything.
+Let uv handle everything. - does not seem to work well.
 
 
 ## Setup for inference
